@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FUMOCA — Feed</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="config.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --neon: #c8ff00;
+    --black: #05070b;
+    --surface: #0e1016;
+    --surface2: #13151f;
+    --border: rgba(255,255,255,0.09);
+    --text: #fff;
+    --muted: rgba(255,255,255,0.42);
+    --font-display: 'Bebas Neue', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+  html, body { height: 100%; background: var(--black); color: var(--text); font-family: var(--font-body); }
+
+  /* ── layout ── */
+  .shell { display: flex; min-height: 100vh; }
+
+  /* ── sidebar ── */
+  .sidebar {
+    width: 220px; flex-shrink: 0;
+    position: sticky; top: 0; height: 100vh;
+    background: var(--surface); border-right: 1px solid var(--border);
+    display: flex; flex-direction: column; padding: 24px 16px;
+    gap: 8px;
+  }
+  .sidebar-logo {
+    font-family: var(--font-display); font-size: 28px; letter-spacing: 0.06em;
+    color: var(--text); text-decoration: none; padding: 0 8px; margin-bottom: 16px;
+  }
+  .sidebar-logo span { color: var(--neon); }
+  .nav-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px; border-radius: 12px;
+    color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500;
+    transition: background 0.15s, color 0.15s;
+  }
+  .nav-item:hover, .nav-item.active { background: rgba(255,255,255,0.06); color: var(--text); }
+  .nav-item.active { color: var(--neon); }
+  .nav-icon { font-size: 16px; width: 20px; text-align: center; }
+  .sidebar-spacer { flex: 1; }
+  .create-btn {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    background: var(--neon); color: var(--black); font-family: var(--font-body);
+    font-weight: 700; font-size: 14px; padding: 12px 16px; border-radius: 14px;
+    text-decoration: none; transition: opacity 0.15s;
+  }
+  .create-btn:hover { opacity: 0.88; }
+
+  /* ── main ── */
+  .main { flex: 1; min-width: 0; padding: 32px; max-width: 780px; margin: 0 auto; }
+
+  /* ── topbar ── */
+  .feed-topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 28px; gap: 16px;
+  }
+  .feed-heading { font-family: var(--font-display); font-size: 36px; letter-spacing: 0.04em; }
+  .search-wrap {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 12px; padding: 10px 14px; flex: 1; max-width: 320px;
+  }
+  .search-wrap input {
+    background: none; border: none; outline: none; color: var(--text);
+    font-family: var(--font-body); font-size: 13px; width: 100%;
+  }
+  .search-wrap input::placeholder { color: var(--muted); }
+
+  /* ── tabs ── */
+  .tabs { display: flex; gap: 8px; margin-bottom: 24px; flex-wrap: wrap; }
+  .tab {
+    padding: 7px 16px; border-radius: 999px;
+    background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+    color: var(--muted); font-family: var(--font-body); font-size: 13px; font-weight: 600;
+    cursor: pointer; transition: all 0.15s;
+  }
+  .tab:hover { color: var(--text); background: rgba(255,255,255,0.09); }
+  .tab.active { background: rgba(200,255,0,0.12); color: var(--neon); border-color: rgba(200,255,0,0.25); }
+
+  /* ── feed grid ── */
+  #feedGrid { display: flex; flex-direction: column; gap: 2px; }
+
+  /* ── post card ── */
+  .post {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 20px; overflow: hidden;
+    transition: border-color 0.15s;
+    margin-bottom: 20px;
+  }
+  .post:hover { border-color: rgba(255,255,255,0.16); }
+
+  /* author row */
+  .post-author {
+    display: flex; align-items: center; gap: 12px;
+    padding: 16px 18px 12px;
+  }
+  .avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--surface2); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display); font-size: 18px; color: var(--neon);
+    overflow: hidden; flex-shrink: 0;
+  }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .author-meta { flex: 1; min-width: 0; }
+  .author-name { font-size: 14px; font-weight: 700; }
+  .author-time { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .post-badge {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+    padding: 4px 10px; border-radius: 999px;
+    background: rgba(200,255,0,0.1); color: var(--neon);
+    border: 1px solid rgba(200,255,0,0.2);
+  }
+  .post-badge.processing { background: rgba(123,47,255,0.12); color: #b48fff; border-color: rgba(123,47,255,0.25); }
+  .post-badge.queued { background: rgba(255,255,255,0.06); color: var(--muted); border-color: var(--border); }
+  .post-badge.failed { background: rgba(255,77,77,0.1); color: #ff9d9d; border-color: rgba(255,77,77,0.25); }
+  .post-manage-btn { margin-left: 8px; background: rgba(255,72,72,0.10); color: #ff9d9d; border: 1px solid rgba(255,72,72,0.24); border-radius: 999px; padding: 6px 10px; font: inherit; font-size: 11px; font-weight: 700; cursor: pointer; }
+  .post-manage-btn:hover { background: rgba(255,72,72,0.18); color: #fff; }
+
+  /* visual / thumbnail */
+  .post-visual {
+    width: 100%; aspect-ratio: 16/9;
+    position: relative; overflow: hidden;
+    background: var(--surface2);
+    cursor: pointer;
+  }
+  .post-visual img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .post-visual-placeholder {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(circle at 30% 30%, rgba(200,255,0,0.08), transparent 60%),
+                linear-gradient(135deg, #101610, #151f15);
+  }
+  .post-visual-placeholder.processing { background: radial-gradient(circle at 30% 30%, rgba(123,47,255,0.12), transparent 60%), linear-gradient(135deg, #11162b, #1a1a38); }
+  .post-visual-placeholder.failed { background: radial-gradient(circle at 30% 30%, rgba(255,77,77,0.10), transparent 60%), linear-gradient(135deg, #1a0a0a, #2d1212); }
+  .post-visual-placeholder.queued { background: linear-gradient(135deg, #111, #1a1a1a); }
+  .placeholder-icon { font-size: 48px; opacity: 0.35; }
+  .open-overlay {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(0,0,0,0); transition: background 0.2s;
+  }
+  .post-visual:hover .open-overlay { background: rgba(0,0,0,0.35); }
+  .open-pill {
+    background: var(--neon); color: var(--black);
+    font-weight: 700; font-size: 13px; padding: 10px 22px; border-radius: 999px;
+    opacity: 0; transform: translateY(6px); transition: opacity 0.2s, transform 0.2s;
+    pointer-events: none;
+  }
+  .post-visual:hover .open-pill { opacity: 1; transform: translateY(0); }
+
+  /* processing progress bar */
+  .progress-bar-wrap {
+    height: 3px; background: rgba(255,255,255,0.06);
+  }
+  .progress-bar-fill {
+    height: 100%; background: var(--neon);
+    transition: width 0.6s ease;
+  }
+
+  /* caption */
+  .post-body { padding: 16px 18px; }
+  .post-title { font-size: 17px; font-weight: 700; margin-bottom: 6px; line-height: 1.3; }
+  .post-desc { font-size: 13px; color: var(--muted); line-height: 1.65; margin-bottom: 12px; }
+  .post-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .post-tag {
+    font-size: 12px; color: rgba(200,255,0,0.7); padding: 3px 10px;
+    border-radius: 999px; background: rgba(200,255,0,0.06);
+    border: 1px solid rgba(200,255,0,0.14);
+  }
+
+  /* actions row */
+  .post-actions {
+    display: flex; align-items: center; gap: 18px;
+    padding: 12px 18px; border-top: 1px solid var(--border);
+  }
+  .action-btn {
+    display: flex; align-items: center; gap: 6px;
+    background: none; border: none; color: var(--muted);
+    font-family: var(--font-body); font-size: 13px; font-weight: 600;
+    cursor: pointer; padding: 6px 10px; border-radius: 10px;
+    transition: color 0.15s, background 0.15s;
+  }
+  .action-btn:hover { color: var(--text); background: rgba(255,255,255,0.06); }
+  .action-btn.liked { color: #ff6b9d; }
+  .action-btn .icon { font-size: 16px; }
+  .open-splat-btn {
+    margin-left: auto;
+    background: rgba(200,255,0,0.1); color: var(--neon);
+    border: 1px solid rgba(200,255,0,0.2);
+    font-family: var(--font-body); font-size: 13px; font-weight: 700;
+    padding: 8px 18px; border-radius: 12px; cursor: pointer;
+    transition: background 0.15s;
+  }
+  .open-splat-btn:hover { background: rgba(200,255,0,0.18); }
+  .open-splat-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+  /* empty / loading */
+  .feed-status {
+    text-align: center; padding: 80px 32px;
+    color: var(--muted); font-size: 14px; line-height: 1.8;
+  }
+  .feed-status strong { display: block; font-family: var(--font-display); font-size: 28px; color: rgba(255,255,255,0.5); margin-bottom: 8px; }
+  .spinner { width: 32px; height: 32px; border: 2px solid rgba(200,255,0,0.15); border-top-color: var(--neon); border-radius: 50%; animation: spin 0.85s linear infinite; margin: 0 auto 16px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* mobile */
+  @media (max-width: 900px) {
+    .sidebar { display: none; }
+    .main { padding: 20px 16px; max-width: 100%; }
+    .feed-topbar { flex-direction: column; align-items: flex-start; }
+    .search-wrap { max-width: 100%; width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <aside class="sidebar">
+    <a href="index.html" class="sidebar-logo">FUMO<span>C</span>A</a>
+    <a href="feed.html" class="nav-item active"><span class="nav-icon">🏠</span> Feed</a>
+    <a href="upload.html" class="nav-item"><span class="nav-icon">➕</span> Create</a>
+    <a href="profile.html" class="nav-item"><span class="nav-icon">👤</span> Profile</a>
+    <a href="notifications.html" class="nav-item"><span class="nav-icon">🔔</span> Notifications</a>
+    <a href="settings.html" class="nav-item"><span class="nav-icon">⚙️</span> Settings</a>
+    <div class="sidebar-spacer"></div>
+    <a href="upload.html" class="create-btn">+ Create Splat</a>
+  </aside>
+
+  <main class="main">
+    <div class="feed-topbar">
+      <div class="feed-heading">FEED</div>
+      <div class="search-wrap">
+        <span style="color:var(--muted);font-size:14px;">🔍</span>
+        <input id="searchInput" placeholder="Search splats…" autocomplete="off">
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-filter="all">All</button>
+      <button class="tab" data-filter="done">Ready</button>
+      <button class="tab" data-filter="processing">Processing</button>
+      <button class="tab" data-filter="queued">Queued</button>
+      <button class="tab" data-filter="failed">Failed</button>
+    </div>
+
+    <div id="feedGrid">
+      <div class="feed-status"><div class="spinner"></div>Loading feed…</div>
+    </div>
+
+    <!-- My Splats management bar — only meaningful for logged-in users, JS shows/hides counts -->
+    <div id="myManageBar" style="margin-top:32px;padding:18px 20px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+      <span style="font-size:13px;color:var(--muted);flex:1;min-width:160px;">Manage your splats:</span>
+      <button id="bulkDeleteFailedBtn" style="padding:9px 16px;border-radius:10px;background:rgba(255,100,100,.08);border:1px solid rgba(255,100,100,.2);color:#ff9d9d;font:700 13px/1 inherit;cursor:pointer;">🗑️ Delete Failed</button>
+      <button id="deleteAllMyBtn" style="padding:9px 16px;border-radius:10px;background:rgba(255,60,60,.08);border:1px solid rgba(255,60,60,.22);color:#ff7070;font:700 13px/1 inherit;cursor:pointer;">🗑️ Delete All My Splats</button>
+    </div>
+  </main>
+
+</div>
+<script type="module" src="js/modules/feed.js"></script>
+<script type="module" src="js/modules/dashboard-shell.js"></script>
+</body>
+</html>

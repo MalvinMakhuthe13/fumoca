@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FUMOCA — Profile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/dashboard.css">
+<script src="config.js"></script>
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar">
+  <a href="index.html" class="sidebar-logo">FUMO<span>C</span>A</a><nav class="sidebar-nav"><div class="nav-section-label">Main</div><a href="feed.html" class="nav-item"><span class="nav-item-icon">🏠</span><span>Feed</span></a><a href="upload.html" class="nav-item"><span class="nav-item-icon">➕</span><span>Create</span></a><a href="profile.html" class="nav-item active"><span class="nav-item-icon">👤</span><span>Profile</span></a><a href="notifications.html" class="nav-item"><span class="nav-item-icon">🔔</span><span>Notifications</span></a><a href="viewer.html" class="nav-item"><span class="nav-item-icon">🧊</span><span>Viewer</span></a><a href="settings.html" class="nav-item"><span class="nav-item-icon">⚙️</span><span>Settings</span></a></nav>
+  <div class="sidebar-upload">
+    <a href="upload.html" class="upload-btn"><span>+</span><span>Create Splat</span></a>
+  </div>
+  <div class="sidebar-user">
+    <div class="user-avatar" id="userAvatar">?</div>
+    <div>
+      <div class="user-name" id="userName">Loading...</div>
+      <div class="user-handle" id="userHandle">@...</div>
+    </div>
+  </div>
+</aside>
+
+<main class="main-content">
+  <div class="topbar">
+    <div class="search-bar"><span>🔍</span><input placeholder="Search or navigate..."></div>
+  </div>
+  <div class="page-body">
+    <div class="page-header">
+      <div class="page-kicker">Creator</div>
+      <div class="page-title">PROFILE</div>
+    </div>
+    
+<div class="grid-2 tight">
+  <section class="stack-18">
+    <div class="panel">
+      <div class="profile-hero">
+        <div class="profile-avatar" id="profileAvatar">F</div>
+        <div>
+          <h2 id="profileName" style="font-size:34px;margin:0 0 6px;">Loading...</h2>
+          <div id="profileHandle" class="muted">@...</div>
+          <div class="panel-subtitle">Your creator profile, upload history, and pipeline status in one place.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-3 hero-metric">
+      <div class="info-card"><strong id="countFollowers">0</strong><span class="muted">Followers</span></div>
+      <div class="info-card"><strong id="countFollowing">0</strong><span class="muted">Following</span></div>
+      <div class="info-card"><strong id="countSplats">0</strong><span class="muted">Splats</span></div>
+    </div>
+
+    <div class="panel">
+      <h3 style="margin:0 0 12px">Recent uploads</h3>
+      <div id="recentSplats"></div>
+    </div>
+
+    <div class="panel">
+      <div style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px;">
+        <div>
+          <h3 style="margin:0 0 6px">Manage uploads</h3>
+          <div class="panel-subtitle">Delete failed or unwanted uploads here instead of from the public feed.</div>
+        </div>
+        <button id="bulkDeleteFailedBtn" class="upload-btn" type="button" style="padding:10px 14px;background:rgba(255,72,72,0.12);border-color:rgba(255,72,72,0.28);color:#ffb1b1;">Delete my failed uploads</button>
+      </div>
+      <div id="manageUploads"></div>
+    </div>
+  </section>
+
+  <aside class="stack-18">
+    <div class="panel">
+      <h3 style="margin:0 0 10px">Profile summary</h3>
+      <div class="panel-subtitle">This page now shares the exact same spacing, shell, and breathing room as the rest of the workspace.</div>
+    </div>
+    <div class="panel">
+      <h3 style="margin:0 0 10px">Quick actions</h3>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a href="upload.html" class="upload-btn" style="padding:12px 16px;">Create Splat</a>
+        <a href="settings.html" class="nav-item active" style="display:inline-flex;padding:12px 16px;">Open Settings</a>
+      </div>
+    </div>
+  </aside>
+</div>
+<script type="module" src="js/modules/profile.js"></script>
+
+  </div>
+</main>
+
+<aside class="right-panel">
+  
+<div class="panel-title">Profile</div>
+<div class="side-card">
+  <div class="mini-item">
+    <div class="mini-item-title">Unified dashboard</div>
+    <div class="mini-item-sub">Profile no longer collapses into a tighter or different-looking page. It now sits inside the same full workspace system as feed and upload.</div>
+  </div>
+</div>
+
+</aside>
+</div>
+<script type="module" src="js/modules/dashboard-shell.js"></script>
+</body>
+</html>

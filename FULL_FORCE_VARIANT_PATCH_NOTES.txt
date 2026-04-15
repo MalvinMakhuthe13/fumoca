@@ -1,0 +1,23 @@
+FUMOCA full-force variant + mesh cleanup patch
+
+What was added
+- Lasso selection overlay drawn directly over the viewer.
+- Two selection modes:
+  - Keep subject
+  - Remove selected
+- Lasso selections are stored as structured cleanup recipes.
+- Crop cube depth control added for backend cleanup / print intent.
+- Save variant button added in top bar and studio panel.
+- Download recipe button added.
+- Queue mesh cleanup and queue print export buttons added.
+- Supabase-ready splat_variants SQL patch added.
+
+Important truth
+- The browser viewer still does not physically rewrite the source .ply/.splat cloud in-place.
+- This patch makes the editor behave like a real cleanup studio and stores the exact cleanup instructions needed for backend point/mesh processing.
+- Save variant tries to write to public.splat_variants. If that table is not present yet, it falls back to downloading the cleanup recipe JSON.
+
+Next backend step
+- Worker reads splat_variants.cleanup_recipe
+- Applies point-cloud pruning / mesh extraction / print cleanup
+- Writes output URLs back to splat_variants

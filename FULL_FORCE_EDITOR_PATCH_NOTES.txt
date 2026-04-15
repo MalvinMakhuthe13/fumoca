@@ -1,0 +1,13 @@
+FUMOCA full-force editor patch
+
+Applied in this build:
+- Replaced fake black erase presentation layer with SVG mask-based content hiding on the viewer stage.
+- Added draggable crop frame so the subject can be repositioned directly in the viewport.
+- Added resizable corner handles so crop width/height can be adjusted visually instead of only with sliders.
+- Added Person scene mode for people captures.
+- Kept compare, look save/load, and hotspot tools intact.
+
+Important current reality:
+- This is now a much stronger real cleanup/viewer masking workflow.
+- It is still screen-space masking, not true Gaussian point deletion in the underlying cloud data.
+- The next leap after this is true 3D point/cluster selection and destructive/non-destructive point set editing in the splat asset pipeline.
